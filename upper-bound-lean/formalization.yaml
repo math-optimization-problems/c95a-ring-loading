@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound C_95 <= 56/45 for the Schrijver-Seymour-Winkler Ring Loading Constant"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 formalization proving the rational upper bound
+    C_95 <= 56/45 for the Schrijver-Seymour-Winkler ring loading sequence constant
+    (teorth/optimizationproblems constant 95a), together with the simultaneous
+    edgewise cycle rounding bound (56/45)D and attainment of the sequence infimum
+    in [9/8, 56/45]. Adapts the Q = 46 (229/184) winding proof of Zichao Wei, the
+    Q = 50 (249/200) development of Jiarui Xu, and the two-reference framework of
+    Jing Qian to Q = 45 (H = 90, N = 180, h = 44, q = 41), reducing 229/184 by
+    1/8280.
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.DM"
+  msc2020:
+    - "90B10"
+    - "05C85"
+
+sources:
+  - title: "A 229/184 upper bound for the ring loading constant"
+    authors:
+      - "Zichao Wei"
+    id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000227&version=1"
+    type: "other"
+    location: "https://github.com/exusiaiwei/ring-loading-lean/tree/d9ee47ec60e3b099c8bc447f4b669815b911259a"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary upstream Lean development (Q = 46, bound 229/184). This package
+      reuses the C95 module structure, routing reduction (C95/Routing.lean), and
+      lower-bound interval proof (C95/Interval.lean), and adapts the parameter
+      calibration and winding closure modules (C95/TurnExitSteps.lean,
+      C95/TurnTranslate.lean, C95/TurnInputs.lean, C95/TurnMoving.lean,
+      C95/TurnRow.lean) to Q = 45 (bound 56/45).
+  - title: "A 249/200 rounding bound for ring loading"
+    authors:
+      - "Jiarui Xu"
+    id: "https://github.com/kryptonite309/ring-loading-249-200/tree/1afd7f6fb730e2bd20ca6e2954052c04d800def7"
+    type: "other"
+    location: "https://github.com/kryptonite309/ring-loading-249-200/tree/1afd7f6fb730e2bd20ca6e2954052c04d800def7"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Upstream winding argument, simultaneous edgewise cycle routing proof, and
+      infimum attainment framework (Q = 50, bound 249/200) inherited via Wei.
+  - title: "An upper bound below L* + (5/4)D for the ring loading problem"
+    authors:
+      - "Jing Qian"
+    id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000068&version=1"
+    type: "other"
+    location: "https://github.com/Civitasmass/ring-loading-19999-16000/tree/0e56915bec39fc3b897e75741e1ed1579b70dfee"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original two-reference normalization, splice estimates, and odd-cycle lift
+      formalization (19999/16000) inherited via Xu and Wei under MIT license.
+  - title: "The Ring Loading Problem"
+    authors:
+      - "Alexander Schrijver"
+      - "Paul Seymour"
+      - "Peter Winkler"
+    id: "doi:10.1137/s0895480195294994"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 11 (1998), no. 1, 1-14"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces the ring loading problem, the sequence constant beta, and the uncrossing reduction."
+  - title: "A Note on the Ring Loading Problem"
+    authors:
+      - "Martin Skutella"
+    id: "doi:10.1137/14099588x"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 30 (2016), no. 1, 327-342"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes the 19/14 upper bound and 11/10 lower bound for the ring loading constant."
+  - title: "An Improved Upper Bound for the Ring Loading Problem"
+    authors:
+      - "Karl Däubel"
+    id: "doi:10.1137/20m1319395"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 36 (2022), no. 2, 1326-1350"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes the 13/10 upper bound for the sequence constant beta and ring loading."
+  - title: "A twelve-pair example for ring loading (9/8 lower bound)"
+    authors:
+      - "Karl Däubel"
+    id: "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/12"
+    type: "other"
+    location: "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/12"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Twelve-pair sequence certifying the 9/8 lower bound checked via decide +kernel
+      in C95/Interval.lean (following the 14-pair construction of Maks23 in the same issue).
+  - title: "Optimization Problems: Constant 95a (Schrijver-Seymour-Winkler ring loading constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/95a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/95a.md"
+    relationship: "background"
+    note: "Public problem table defining C_95 and recording upper and lower bounds (starred entries denote limited independent verification)."
+
+status:
+  scope: >-
+    Formal proofs in Solution.lean and C95/*.lean (0 sorry) establishing
+    RingLoading.discrepancy_bound, RingLoading.round_edges, and
+    RingLoading.catalogue_interval; Challenge.lean holds 3 Comparator placeholder
+    sorrys specifying the target theorem types.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "RingLoading.discrepancy_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "RingLoading.round_edges"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "RingLoading.catalogue_interval"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Automated tooling assisted proof search and Lean 4 tactic drafting to
+        adapt Zichao Wei's Q = 46 (229/184) winding proof to Q = 45 (56/45):
+        recalibrating parameters, adding the two <= 35 exit strengthenings, and
+        closing FoldCost 9 neighbor/cut bounds. G. Du set scope, verified
+        statement fidelity against constants/95a.md, and checked upstream
+        attributions.
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-19-000227"
+    relationship: "adapts"
+    note: >-
+      Prior Palomar Lean formalization by Zichao Wei (version 1) proving C_95 <= 229/184
+      at Q = 46. This submission adapts that development to Q = 45, proving C_95 <= 56/45.
+  - id: "https://github.com/kryptonite309/ring-loading-249-200/tree/1afd7f6fb730e2bd20ca6e2954052c04d800def7"
+    relationship: "adapts"
+    note: >-
+      Earlier Q = 50 (249/200) Lean formalization by Jiarui Xu from which the routing,
+      interval attainment, and winding structure descend.
+  - id: "PALOMAR-2026-12-15-000068"
+    relationship: "adapts"
+    note: >-
+      Prior Palomar Lean formalization by Jing Qian (version 1) proving C_95 <= 19999/16000
+      and providing the two-reference and odd-cycle lifting foundation.
+
+fidelity:
+  divergences: >-
+    RingLoading.discrepancy_bound allows empty sequences (m = 0), whereas
+    RingLoading.catalogue_interval restricts the admissible set A to 1 <= m to
+    match constants/95a.md. Both endpoint cuts (k = 0 and k = m) are included.
+    RingLoading.round_edges takes ordered endpoints s i < t i with demands routed
+    along [s i, t i) or its complement and allows arbitrary D >= 0; it proves
+    existence of an integral rounding without an algorithmic runtime bound.
+    The lower bound 9/8 uses a finite decide +kernel verification of Karl Däubel's
+    known 12-pair sequence.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Pending independent human review. Target declarations and permitted axioms are
+    configured in comparator.json; AxiomAudit.lean prints the axioms used.
+
+alignment:
+  namespace: "RingLoading"
+  statements:
+    - source: "Sequence discrepancy upper bound C_95 <= 56/45 (teorth/optimizationproblems constant 95a)"
+      lean: "RingLoading.discrepancy_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of z_i in {v_i, -u_i} with prefix-minus-suffix discrepancy <= 56/45 at every cut."
+    - source: "Simultaneous edgewise cycle rounding bound (56/45)D"
+      lean: "RingLoading.round_edges"
+      module: "Solution"
+      status: "proved"
+      note: "Rounds any fractional routing on an undirected cycle with edge load increase at most (56/45)D."
+    - source: "Catalogue infimum attainment, bounds [9/8, 56/45], and drop 1/8280 from 229/184"
+      lean: "RingLoading.catalogue_interval"
+      module: "Solution"
+      status: "proved"
+      note: "Proves IsLeast A (sInf A), 9/8 <= sInf A, sInf A <= 56/45, and 229/184 - 56/45 = 1/8280."
+    - source: "Core Q = 45 sequence upper bound theorem"
+      lean: "C95.ring_loading_56_45"
+      module: "C95.Main"
+      status: "proved"
+      note: "Closes the two-reference contradiction at Q = 45 via C95.no_two_ref_context."
+    - source: "Core Q = 45 edgewise cycle routing theorem"
+      lean: "C95.ring_loads_56_45"
+      module: "C95.Main"
+      status: "proved"
+      note: "Applies C95.Ring.roundRouting to C95.ring_loading_56_45."
+    - source: "Attainment and 9/8 lower bound for the admissible set"
+      lean: "C95.Interval.attained"
+      module: "C95.Interval"
+      status: "proved"
+      note: "Proves IsLeast admissible (sInf admissible) together with C95.Interval.lower and C95.Interval.upper."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Adapts the MIT-licensed ring loading
+  formalizations of Jing Qian (19999/16000), Jiarui Xu (249/200), and Zichao Wei
+  (229/184), and draws on the ring loading literature of Schrijver, Seymour,
+  Winkler (1998), Skutella (2016), and Däubel (2022).
